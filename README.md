@@ -1,41 +1,41 @@
 # Nihongo Dōjō · 日本語道場
 
-A Japanese-themed, mobile-friendly study website that organizes everything in
-`Japanese-日本語/` into one learning path, with XP, levels, streaks, daily
-quests, a stamp book (御朱印帳) and badges (お守り).
+Sitio web de estudio con temática japonesa, adaptado a celulares, que organiza
+todo el contenido de `Japanese-日本語/` en una sola ruta de aprendizaje, con XP,
+niveles, rachas, misiones diarias, un libro de sellos (御朱印帳) y amuletos (お守り).
 
-## Open it
+## Cómo abrirlo
 
-- **Easiest:** open `index.html` in your browser. It works straight from disk.
-- **Local server (best for audio/PDFs on some browsers):**
+- **Lo más fácil:** abre `index.html` en tu navegador. Funciona directamente desde la carpeta.
+- **Servidor local (mejor para audios y PDF en algunos navegadores):**
   ```bash
   python3 -m http.server 8000
   ```
-  then visit http://localhost:8000
+  y entra a http://localhost:8000
 
-Progress is saved in your browser (localStorage). Use **Me → Backup** to move it to another device.
+Tu progreso se guarda en el navegador (localStorage). Usa **Perfil → Copia de seguridad** para pasarlo a otro dispositivo.
 
-## What's inside
+## Qué incluye
 
-| Tab | What it does |
+| Pestaña | Qué hace |
 | --- | --- |
-| **Home 家** | Greeting, rank, streak, daily goal ring, "continue" card, 3 daily quests, word of the day |
-| **Path 道** | 4 stages (Write → Listen → Study → Test) and 20 modules covering every file in the pack |
-| **Practice 練** | Hiragana/katakana challenges, word flashcards, a phrase quiz and kana charts with audio |
-| **Dictionary 辞** | Search ~4,700 words and ~20,000 example sentences (Spanish / rōmaji / Japanese) |
-| **Me 私** | Study calendar, stamp book, badges and settings (daily goal, theme, sound) |
+| **Inicio 家** | Saludo, rango, racha, anillo de meta diaria, tarjeta para continuar, 3 misiones diarias, palabra del día |
+| **Ruta 道** | 4 etapas (Escribir → Escuchar → Estudiar → Examen) y 20 módulos con todos los archivos del paquete |
+| **Práctica 練** | Retos de hiragana/katakana, tarjetas de palabras, quiz de frases y tablas de kana con audio |
+| **Diccionario 辞** | Busca entre ~4,700 palabras y ~20,000 frases de ejemplo (español / rōmaji / japonés) |
+| **Perfil 私** | Calendario de estudio, libro de sellos, amuletos y ajustes (meta diaria, tema, sonido) |
 
-- Audio lessons use a built-in player that keeps playing while you browse, and
-  marks the lesson done when it finishes.
-- The Word documents are converted so you can read them on the page.
-- JLPT answer keys stay locked until you've finished the exam.
+- Las lecciones de audio usan un reproductor que sigue sonando mientras navegas
+  y marca la lección como hecha al terminar.
+- Los documentos de Word están convertidos para leerlos en la página.
+- Las respuestas del Noken (JLPT) quedan selladas hasta que termines el examen.
 
-## Rebuilding the data
+## Regenerar los datos
 
-If you add or rename files in `Japanese-日本語/`, regenerate `site/data/`:
+Si agregas o renombras archivos en `Japanese-日本語/`, vuelve a generar `site/data/`:
 
 ```bash
 python3 tools/build.py
 ```
 
-It needs `pandoc` and the Python package `openpyxl`.
+Necesita `pandoc` y el paquete de Python `openpyxl`.

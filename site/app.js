@@ -55,15 +55,15 @@ function levelInfo(xp = S.xp) {
   return { level: L, into: xp, need: need(L) };
 }
 const RANKS = [
-  { min: 1, k: "入", jp: "入門", name: "Nyūmon", en: "Newcomer" },
-  { min: 3, k: "習", jp: "見習い", name: "Minarai", en: "Apprentice" },
-  { min: 6, k: "生", jp: "門下生", name: "Monkasei", en: "Student" },
-  { min: 10, k: "弟", jp: "弟子", name: "Deshi", en: "Disciple" },
-  { min: 15, k: "輩", jp: "先輩", name: "Senpai", en: "Senior Student" },
-  { min: 20, k: "範", jp: "師範代", name: "Shihandai", en: "Assistant Instructor" },
-  { min: 28, k: "師", jp: "先生", name: "Sensei", en: "Teacher" },
-  { min: 38, k: "達", jp: "達人", name: "Tatsujin", en: "Expert" },
-  { min: 50, k: "名", jp: "名人", name: "Meijin", en: "Grandmaster" },
+  { min: 1, k: "入", jp: "入門", name: "Nyūmon", en: "Recién llegado" },
+  { min: 3, k: "習", jp: "見習い", name: "Minarai", en: "Aprendiz" },
+  { min: 6, k: "生", jp: "門下生", name: "Monkasei", en: "Estudiante" },
+  { min: 10, k: "弟", jp: "弟子", name: "Deshi", en: "Discípulo" },
+  { min: 15, k: "輩", jp: "先輩", name: "Senpai", en: "Alumno veterano" },
+  { min: 20, k: "範", jp: "師範代", name: "Shihandai", en: "Instructor asistente" },
+  { min: 28, k: "師", jp: "先生", name: "Sensei", en: "Maestro" },
+  { min: 38, k: "達", jp: "達人", name: "Tatsujin", en: "Experto" },
+  { min: 50, k: "名", jp: "名人", name: "Meijin", en: "Gran maestro" },
 ];
 const rankFor = L => RANKS.filter(r => L >= r.min).pop();
 
@@ -110,13 +110,13 @@ function pickVoice() {
 }
 if ("speechSynthesis" in window) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
 function speak(text) {
-  if (!("speechSynthesis" in window)) return toast("Speech isn't supported on this browser", "音");
+  if (!("speechSynthesis" in window)) return toast("Tu navegador no admite voz", "音");
   speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(text);
   u.lang = "ja-JP"; u.rate = .85; if (jaVoice) u.voice = jaVoice;
   speechSynthesis.speak(u);
 }
-const speakBtn = text => `<button class="icon-btn speak" data-speak="${esc(text)}" aria-label="Listen" title="Listen">🔊</button>`;
+const speakBtn = text => `<button class="icon-btn speak" data-speak="${esc(text)}" aria-label="Escuchar" title="Escuchar">🔊</button>`;
 
 // ------------------------------------------------------------ petals (sakura confetti)
 const cv = $("#petals"), ctx = cv.getContext("2d");
@@ -221,7 +221,7 @@ function addXP(n, pos) {
   save(); renderHUD(true);
   if (prevDay < goal && d.xp >= goal) {
     setTimeout(() => {
-      toast(`Daily goal reached! ${streak()}-day streak`, "炎", "gold");
+      toast(`¡Meta diaria cumplida! Racha de ${streak()} días`, "炎", "gold");
       rain(50); SFX.chime();
     }, 400);
   }
@@ -233,21 +233,21 @@ function levelUp(L) {
   const r = rankFor(L), newRank = r.min === L;
   SFX.gong(); rain(newRank ? 120 : 70);
   showModal(`
-    <div class="eyebrow">Level up · レベルアップ</div>
+    <div class="eyebrow">Subiste de nivel · レベルアップ</div>
     <div class="big-seal gold square" style="margin-top:14px">${r.k}</div>
-    <h2>Level ${L}</h2>
-    <p>${newRank ? `New rank: <b>${r.jp}</b> — ${r.name} (${r.en})` : `Rank: ${r.jp} · ${r.en}`}<br>Keep going — 頑張って！</p>
-    <div class="btn-row"><button class="btn btn-primary" data-close>Continue · 続ける</button></div>`);
+    <h2>Nivel ${L}</h2>
+    <p>${newRank ? `Nuevo rango: <b>${r.jp}</b> — ${r.name} (${r.en})` : `Rango: ${r.jp} · ${r.en}`}<br>Sigue así — 頑張って！</p>
+    <div class="btn-row"><button class="btn btn-primary" data-close>Continuar · 続ける</button></div>`);
 }
 
 const QUESTS = [
-  { id: "l1", t: "Complete 1 lesson or reading", key: "items", n: 1 },
-  { id: "l3", t: "Complete 3 lessons or readings", key: "items", n: 3 },
-  { id: "k80", t: "Score 80%+ on a kana challenge", key: "kana80", n: 1, go: "#/practice/kana/hiragana" },
-  { id: "c20", t: "Review 20 flashcards", key: "cards", n: 20, go: "#/practice/cards" },
-  { id: "p10", t: "Answer 10 phrase questions", key: "phrases", n: 10, go: "#/practice/phrases" },
-  { id: "d3", t: "Look up 3 words in the dictionary", key: "lookups", n: 3, go: "#/dict" },
-  { id: "x50", t: "Earn 50 XP today", key: "xp", n: 50 },
+  { id: "l1", t: "Completa 1 lección o lectura", key: "items", n: 1 },
+  { id: "l3", t: "Completa 3 lecciones o lecturas", key: "items", n: 3 },
+  { id: "k80", t: "Saca 80% o más en un reto de kana", key: "kana80", n: 1, go: "#/practice/kana/hiragana" },
+  { id: "c20", t: "Repasa 20 tarjetas", key: "cards", n: 20, go: "#/practice/cards" },
+  { id: "p10", t: "Responde 10 preguntas de frases", key: "phrases", n: 10, go: "#/practice/phrases" },
+  { id: "d3", t: "Busca 3 palabras en el diccionario", key: "lookups", n: 3, go: "#/dict" },
+  { id: "x50", t: "Gana 50 XP hoy", key: "xp", n: 50 },
 ];
 const QUEST_XP = 20;
 function todaysQuests(k = today()) {
@@ -264,10 +264,10 @@ function checkQuests() {
   for (const q of todaysQuests()) {
     if (d.q[q.id] || questProg(q, d) < q.n) continue;
     d.q[q.id] = 1; save();
-    setTimeout(() => { toast(`Quest complete: ${q.t}  +${QUEST_XP} XP`, "任", "gold"); SFX.chime(); addXP(QUEST_XP); }, 700);
+    setTimeout(() => { toast(`Misión cumplida: ${q.t}  +${QUEST_XP} XP`, "任", "gold"); SFX.chime(); addXP(QUEST_XP); }, 700);
     if (todaysQuests().every(x => d.q[x.id])) setTimeout(() => {
-      showModal(`<div class="eyebrow">All quests done · 皆済</div><div class="big-seal" style="margin-top:14px">皆</div>
-        <h2>Daily quests cleared!</h2><p>All three of today's quests are done. Come back tomorrow for new ones.</p>
+      showModal(`<div class="eyebrow">Misiones completas · 皆済</div><div class="big-seal" style="margin-top:14px">皆</div>
+        <h2>¡Misiones del día completadas!</h2><p>Terminaste las tres misiones de hoy. Vuelve mañana por nuevas.</p>
         <div class="btn-row"><button class="btn btn-primary" data-close>やった！</button></div>`);
       rain(90);
     }, 1600);
@@ -278,34 +278,34 @@ const doneCount = () => Object.keys(S.done).filter(id => ITEM[id] || id.startsWi
 const modDone = m => m.items.filter(it => S.done[it.id]).length;
 const modComplete = m => modDone(m) === m.items.length;
 const ACH = [
-  { id: "first", k: "初", t: "First Step", d: "Complete your first lesson", ok: () => doneCount() >= 1 },
-  { id: "ten", k: "十", t: "Ten Down", d: "Complete 10 lessons", ok: () => doneCount() >= 10 },
-  { id: "fifty", k: "五", t: "Half-Hundred", d: "Complete 50 lessons", ok: () => doneCount() >= 50 },
-  { id: "hundred", k: "百", t: "Hundred Lessons", d: "Complete 100 lessons", ok: () => doneCount() >= 100 },
-  { id: "s3", k: "三", t: "Three Days", d: "Study 3 days in a row", ok: () => streak() >= 3 },
-  { id: "s7", k: "七", t: "One Week", d: "Study 7 days in a row", ok: () => streak() >= 7 },
-  { id: "s30", k: "月", t: "One Moon", d: "Study 30 days in a row", ok: () => streak() >= 30 },
-  { id: "kana100", k: "仮", t: "Kana Hunter", d: "Answer 100 kana correctly", ok: () => S.totals.kana >= 100 },
-  { id: "hira", k: "平", t: "Hiragana Master", d: "Master all 46 basic hiragana", ok: () => masteredCount(KANA.basic) >= 46 },
-  { id: "kata", k: "片", t: "Katakana Master", d: "Master all 46 basic katakana", ok: () => masteredCount(KANA.basic.map(toKata)) >= 46 },
-  { id: "perfect", k: "満", t: "Perfect Score", d: "Get 100% on a quiz", ok: () => !!S.best.perfect },
-  { id: "cards200", k: "札", t: "Card Shark", d: "Review 200 flashcards", ok: () => S.totals.cards >= 200 },
-  { id: "phr100", k: "句", t: "Phrasebook", d: "Answer 100 phrase questions", ok: () => S.totals.phrases >= 100 },
-  { id: "dict50", k: "辞", t: "Word Seeker", d: "Look up 50 words", ok: () => S.totals.lookups >= 50 },
-  { id: "tales", k: "話", t: "Storyteller", d: "Read every folk tale", ok: () => modComplete(MOD.stories) },
-  { id: "ear", k: "耳", t: "Good Ears", d: "Finish an NHK audio course", ok: () => ["anna", "cuong", "yasashii", "miamor"].some(id => modComplete(MOD[id])) },
-  { id: "grammar", k: "文", t: "Grammarian", d: "Read all basic grammar", ok: () => modComplete(MOD.grammar) },
-  { id: "exam", k: "試", t: "Test Taker", d: "Sit a JLPT sample exam", ok: () => MODS.some(m => m.exam && m.items[1] && S.done[m.items[1].id] && S.done[m.items[2].id]) },
-  { id: "owl", k: "夜", t: "Night Owl", d: "Study after 11 pm", ok: () => !!S.best.owl },
-  { id: "bird", k: "朝", t: "Early Bird", d: "Study before 7 am", ok: () => !!S.best.bird },
-  { id: "xp1k", k: "千", t: "A Thousand XP", d: "Earn 1,000 XP", ok: () => S.xp >= 1000 },
-  { id: "xp5k", k: "万", t: "Five Thousand XP", d: "Earn 5,000 XP", ok: () => S.xp >= 5000 },
+  { id: "first", k: "初", t: "Primer paso", d: "Completa tu primera lección", ok: () => doneCount() >= 1 },
+  { id: "ten", k: "十", t: "Diez listas", d: "Completa 10 lecciones", ok: () => doneCount() >= 10 },
+  { id: "fifty", k: "五", t: "Medio centenar", d: "Completa 50 lecciones", ok: () => doneCount() >= 50 },
+  { id: "hundred", k: "百", t: "Cien lecciones", d: "Completa 100 lecciones", ok: () => doneCount() >= 100 },
+  { id: "s3", k: "三", t: "Tres días", d: "Estudia 3 días seguidos", ok: () => streak() >= 3 },
+  { id: "s7", k: "七", t: "Una semana", d: "Estudia 7 días seguidos", ok: () => streak() >= 7 },
+  { id: "s30", k: "月", t: "Una luna", d: "Estudia 30 días seguidos", ok: () => streak() >= 30 },
+  { id: "kana100", k: "仮", t: "Cazador de kana", d: "Acierta 100 kana", ok: () => S.totals.kana >= 100 },
+  { id: "hira", k: "平", t: "Maestro del hiragana", d: "Domina los 46 hiragana básicos", ok: () => masteredCount(KANA.basic) >= 46 },
+  { id: "kata", k: "片", t: "Maestro del katakana", d: "Domina los 46 katakana básicos", ok: () => masteredCount(KANA.basic.map(toKata)) >= 46 },
+  { id: "perfect", k: "満", t: "Puntuación perfecta", d: "Saca 100% en un quiz", ok: () => !!S.best.perfect },
+  { id: "cards200", k: "札", t: "As de las tarjetas", d: "Repasa 200 tarjetas", ok: () => S.totals.cards >= 200 },
+  { id: "phr100", k: "句", t: "Libro de frases", d: "Responde 100 preguntas de frases", ok: () => S.totals.phrases >= 100 },
+  { id: "dict50", k: "辞", t: "Buscador de palabras", d: "Busca 50 palabras", ok: () => S.totals.lookups >= 50 },
+  { id: "tales", k: "話", t: "Cuentacuentos", d: "Lee todos los cuentos", ok: () => modComplete(MOD.stories) },
+  { id: "ear", k: "耳", t: "Buen oído", d: "Termina un curso de audio de la NHK", ok: () => ["anna", "cuong", "yasashii", "miamor"].some(id => modComplete(MOD[id])) },
+  { id: "grammar", k: "文", t: "Gramático", d: "Lee toda la gramática básica", ok: () => modComplete(MOD.grammar) },
+  { id: "exam", k: "試", t: "Examinado", d: "Haz un examen de muestra del Noken", ok: () => MODS.some(m => m.exam && m.items[1] && S.done[m.items[1].id] && S.done[m.items[2].id]) },
+  { id: "owl", k: "夜", t: "Búho nocturno", d: "Estudia después de las 11 pm", ok: () => !!S.best.owl },
+  { id: "bird", k: "朝", t: "Madrugador", d: "Estudia antes de las 7 am", ok: () => !!S.best.bird },
+  { id: "xp1k", k: "千", t: "Mil XP", d: "Gana 1,000 XP", ok: () => S.xp >= 1000 },
+  { id: "xp5k", k: "万", t: "Cinco mil XP", d: "Gana 5,000 XP", ok: () => S.xp >= 5000 },
 ];
 function checkAch() {
   ACH.forEach((a, i) => {
     if (S.ach[a.id] || !a.ok()) return;
     S.ach[a.id] = Date.now(); save();
-    setTimeout(() => { toast(`Omamori earned: ${a.t}`, a.k, "gold"); SFX.chime(); }, 900 + i * 50);
+    setTimeout(() => { toast(`Omamori conseguido: ${a.t}`, a.k, "gold"); SFX.chime(); }, 900 + i * 50);
   });
 }
 
@@ -340,11 +340,11 @@ function uncomplete(id) {
 function moduleComplete(m) {
   SFX.gong(); rain(130);
   showModal(`
-    <div class="eyebrow">Goshuin earned · 御朱印</div>
+    <div class="eyebrow">Goshuin conseguido · 御朱印</div>
     <div class="big-seal" style="margin-top:14px">${esc(m.icon)}</div>
     <h2>${esc(m.title)}</h2>
-    <p>Module complete! A new seal has been added to your stamp book.<br><b style="color:var(--kin)">+50 XP bonus</b></p>
-    <div class="btn-row"><a class="btn" href="#/me" data-close>See stamp book</a><button class="btn btn-primary" data-close>おめでとう！</button></div>`);
+    <p>¡Módulo completado! Se agregó un nuevo sello a tu libro de sellos.<br><b style="color:var(--kin)">+50 XP de bonificación</b></p>
+    <div class="btn-row"><a class="btn" href="#/me" data-close>Ver libro de sellos</a><button class="btn btn-primary" data-close>おめでとう！</button></div>`);
   addXP(50);
 }
 
@@ -403,9 +403,9 @@ const masteredCount = set => set.filter(([k]) => (S.kana[k] || 0) >= 3).length;
 function renderHUD(pop = false) {
   const li = levelInfo(), st = streak();
   $("#hud").innerHTML = `
-    <span class="chip ${pop ? "pop" : ""}" title="Day streak">${FLAME}${st}</span>
-    <span class="chip hide-sm" title="Total XP" style="color:var(--kin)">${S.xp} XP</span>
-    <span class="chip lv ${pop ? "pop" : ""}" title="Level">Lv ${li.level}</span>`;
+    <span class="chip ${pop ? "pop" : ""}" title="Racha de días">${FLAME}${st}</span>
+    <span class="chip hide-sm" title="XP total" style="color:var(--kin)">${S.xp} XP</span>
+    <span class="chip lv ${pop ? "pop" : ""}" title="Nivel">Nv ${li.level}</span>`;
 }
 
 // ------------------------------------------------------------ audio player (global, survives navigation)
@@ -419,7 +419,7 @@ function playItem(iid) {
     nowPlaying = { iid };
   }
   audio.playbackRate = S.settings.rate;
-  audio.play().catch(() => toast("Couldn't play this audio file", "音"));
+  audio.play().catch(() => toast("No se pudo reproducir este audio", "音"));
   S.last = { iid, mid: ref.m.id }; save();
 }
 function syncPlayerUI() {
@@ -452,7 +452,7 @@ audio.addEventListener("ended", () => {
   const btn = $("#markBtn");
   if (!S.done[id]) {
     complete(id, btn && location.hash.includes(id) ? btn : $("#miniplayer").hidden ? null : $("#miniplayer"));
-    toast("Lesson finished — marked as done", "済");
+    toast("Lección terminada — marcada como hecha", "済");
   }
   route();
 });
@@ -463,25 +463,25 @@ $("#mpClose").onclick = () => { audio.pause(); audio.removeAttribute("src"); aud
 const view = $("#view");
 const ring = (p, label, c) => `<div class="ring" style="--p:${Math.round(p)};${c ? `--c:${c}` : ""}"><span>${label}</span></div>`;
 const bar = (p, cls = "") => `<div class="bar ${cls}"><i style="width:${Math.max(0, Math.min(100, p))}%"></i></div>`;
-const KIND = { audio: "Audio", pdf: "PDF", doc: "Read", lesson: "Lesson", image: "Image", practice: "Practice", file: "File" };
+const KIND = { audio: "Audio", pdf: "PDF", doc: "Lectura", lesson: "Lección", image: "Imagen", practice: "Práctica", file: "Archivo" };
 const TIPS = [
-  "Don't lean on rōmaji — it slows you down. Use kana as much as you can.",
-  "Listen to each NHK course until you know the dialogues by heart.",
-  "Kana fade fast if you don't use them. Practice a little every day.",
-  "There's no shortcut for kanji: write them by hand, over and over. 頑張って！",
-  "Write the readings of new kanji in kana to practice both at once.",
-  "“Japan, My Love” explains less — use it to test everything you've learned.",
-  "Fill your phone with the course audio and listen while you go about your day.",
-  "Learn basic kanji first, then the radicals, then the complete kanji book.",
-  "A month of focused study is enough to reach JLPT N5.",
-  "Write, read, sing, listen — keep Japanese in your head all day.",
+  "No te apoyes en el rōmaji: te retrasa. Usa los kana todo lo que puedas.",
+  "Escucha cada curso de la NHK hasta saberte los diálogos de memoria.",
+  "Los kana se olvidan rápido si no los usas. Practica un poco cada día.",
+  "Con los kanji no hay atajos: escríbelos a mano una y otra vez. 頑張って！",
+  "Escribe la lectura de los kanji nuevos en kana para practicar ambos a la vez.",
+  "“Japón, mi amor” explica menos: úsalo para ponerte a prueba con todo lo aprendido.",
+  "Llena tu celular con los audios del curso y escúchalos durante el día.",
+  "Aprende primero los kanji básicos, luego los radicales y después el libro de kanji al completo.",
+  "Con un mes de estudio intensivo puedes llegar al N5.",
+  "Escribe, lee, canta, escucha: ten el japonés presente todo el día.",
 ];
 
 function greeting() {
   const h = new Date().getHours();
-  if (h >= 5 && h < 11) return ["おはよう", "Good morning"];
-  if (h >= 11 && h < 18) return ["こんにちは", "Good afternoon"];
-  return ["こんばんは", "Good evening"];
+  if (h >= 5 && h < 11) return ["おはよう", "Buenos días"];
+  if (h >= 11 && h < 18) return ["こんにちは", "Buenas tardes"];
+  return ["こんばんは", "Buenas noches"];
 }
 
 function stageProgress(sid) {
@@ -498,21 +498,21 @@ function vHome() {
   return `
   <section class="hero">
     <div class="hero-greet">${jp}</div>
-    <div class="hero-sub">${en}! ${S.xp ? "Welcome back to the dōjō." : "Welcome to your Japanese dōjō."}</div>
+    <div class="hero-sub">${en}! ${S.xp ? "Qué bueno verte de nuevo en el dōjō." : "Te damos la bienvenida a tu dōjō de japonés."}</div>
     <div class="hero-rank">
       <div class="rank-badge">${r.k}</div>
       <div class="rank-info">
-        <b>Level ${li.level} · ${r.jp}</b> <span class="small">${r.name} — ${r.en}</span>
+        <b>Nivel ${li.level} · ${r.jp}</b> <span class="small">${r.name} — ${r.en}</span>
         ${bar(li.into / li.need * 100, "gold")}
-        <div class="small">${li.into} / ${li.need} XP to level ${li.level + 1}</div>
+        <div class="small">${li.into} / ${li.need} XP para el nivel ${li.level + 1}</div>
       </div>
     </div>
   </section>
 
   <div class="stat-row">
-    <div class="card stat"><b style="color:var(--shu)">${FLAME.replace('width="15" height="15"', 'width="22" height="22"')} ${streak()}</b><span>day streak</span></div>
-    <div class="card stat">${ring(d.xp / goal * 100, `${Math.min(d.xp, 999)}<br><small>/${goal}</small>`, d.xp >= goal ? "var(--matcha)" : "")}<span>today's XP</span></div>
-    <div class="card stat"><b>${doneCount()}</b><span>of ${TOTAL_ITEMS} done</span></div>
+    <div class="card stat"><b style="color:var(--shu)">${FLAME.replace('width="15" height="15"', 'width="22" height="22"')} ${streak()}</b><span>días de racha</span></div>
+    <div class="card stat">${ring(d.xp / goal * 100, `${Math.min(d.xp, 999)}<br><small>/${goal}</small>`, d.xp >= goal ? "var(--matcha)" : "")}<span>XP de hoy</span></div>
+    <div class="card stat"><b>${doneCount()}</b><span>de ${TOTAL_ITEMS} hechas</span></div>
   </div>
 
   <div class="section">
@@ -520,17 +520,17 @@ function vHome() {
     <a class="card continue" href="#/i/${nx.m.id}/${nx.it.id}">
       <div class="big-k">${esc(nx.m.icon)}</div>
       <div class="grow">
-        <div class="eyebrow">${S.xp ? "Continue · つづき" : "Start here · はじめ"}</div>
+        <div class="eyebrow">${S.xp ? "Continuar · つづき" : "Empieza aquí · はじめ"}</div>
         <h3>${esc(nx.it.title)}</h3>
         <div class="muted small">${esc(nx.m.title)} · ${modDone(nx.m)}/${nx.m.items.length}</div>
       </div>
       <span class="btn btn-primary" aria-hidden="true">▶</span>
-    </a>` : `<div class="card continue"><div class="big-k">極</div><div class="grow"><h3>You've completed the whole path!</h3><div class="muted">Keep practicing to stay sharp.</div></div></div>`}
+    </a>` : `<div class="card continue"><div class="big-k">極</div><div class="grow"><h3>¡Completaste toda la ruta!</h3><div class="muted">Sigue practicando para no perder el ritmo.</div></div></div>`}
   </div>
 
   <div class="grid grid-2 section">
     <div class="card">
-      <div class="section-head" style="margin-bottom:4px"><h2>Today's quests<span class="jp">今日の任務</span></h2><span class="small muted">+${QUEST_XP} XP each</span></div>
+      <div class="section-head" style="margin-bottom:4px"><h2>Misiones de hoy<span class="jp">今日の任務</span></h2><span class="small muted">+${QUEST_XP} XP c/u</span></div>
       ${quests.map(q => {
         const p = questProg(q), dn = !!d.q[q.id];
         return `<div class="quest ${dn ? "done" : ""}"><span class="q-box">済</span>
@@ -539,29 +539,29 @@ function vHome() {
       }).join("")}
     </div>
     <div class="card wotd" id="wotd">
-      <div class="eyebrow">Word of the day · 今日の言葉</div>
-      <div class="muted" style="margin-top:20px">Loading…</div>
+      <div class="eyebrow">Palabra del día · 今日の言葉</div>
+      <div class="muted" style="margin-top:20px">Cargando…</div>
     </div>
   </div>
 
   <div class="section">
-    <div class="section-head"><h2>Your path<span class="jp">学びの道</span></h2><a href="#/path" class="small">See all →</a></div>
+    <div class="section-head"><h2>Tu ruta<span class="jp">学びの道</span></h2><a href="#/path" class="small">Ver todo →</a></div>
     <div class="grid grid-3">
       ${LIB.stages.map(s => {
         const p = stageProgress(s.id);
         return `<a class="card" href="#/path" style="display:flex;gap:14px;align-items:center">
           ${ring(p, `<span class="jp" style="font-size:1.4rem">${s.num}</span>`)}
           <div><h3>${s.title} <span class="jp" style="color:var(--shu);font-size:.95rem">${s.jp}</span></h3>
-          <div class="small muted">${Math.round(p)}% complete</div></div></a>`;
+          <div class="small muted">${Math.round(p)}% completado</div></div></a>`;
       }).join("")}
     </div>
   </div>
 
   <div class="card section" style="display:flex;gap:14px;align-items:flex-start;background:var(--ai-soft);border-color:transparent">
     <span class="jp" style="font-size:1.8rem;color:var(--ai);line-height:1">助</span>
-    <div><div class="eyebrow" style="color:var(--ai)">Sensei's tip</div><div>${esc(tip)}</div></div>
+    <div><div class="eyebrow" style="color:var(--ai)">Consejo del sensei</div><div>${esc(tip)}</div></div>
   </div>
-  <p class="footer-note">Course materials are in Spanish · Progress is saved on this device</p>`;
+  <p class="footer-note">Tu progreso se guarda en este dispositivo</p>`;
 }
 function mountHome() {
   loadWords().then(W => {
@@ -569,14 +569,14 @@ function mountHome() {
     let h = 0; for (const c of today()) h = (h * 33 + c.charCodeAt(0)) >>> 0;
     const w = withJp[h % withJp.length];
     const el = $("#wotd"); if (!el) return;
-    el.innerHTML = `<div class="eyebrow">Word of the day · 今日の言葉</div>
+    el.innerHTML = `<div class="eyebrow">Palabra del día · 今日の言葉</div>
       <div style="display:flex;align-items:center;gap:12px;margin-top:10px">
         <div class="wotd-jp">${esc(w[2])}</div>${speakBtn(w[2])}</div>
       <div class="wotd-ro">${esc(w[1])}</div>
       <div style="font-size:1.1rem;margin-top:4px">${esc(w[0])}</div>
       ${w[3] && w[3] !== `${w[1]}「${w[2]}」` ? `<div class="small muted" style="margin-top:6px">${esc(w[3])}</div>` : ""}
-      <a class="btn btn-sm" style="margin-top:14px" href="#/practice/cards">Practice words →</a>`;
-  }).catch(() => { const el = $("#wotd"); if (el) el.innerHTML += `<p class="muted small">Dictionary data couldn't be loaded.</p>`; });
+      <a class="btn btn-sm" style="margin-top:14px" href="#/practice/cards">Practicar palabras →</a>`;
+  }).catch(() => { const el = $("#wotd"); if (el) el.innerHTML += `<p class="muted small">No se pudieron cargar los datos del diccionario.</p>`; });
 }
 
 function modCard(m) {
@@ -586,12 +586,12 @@ function modCard(m) {
     <div class="mod-top"><div class="mod-icon">${esc(m.icon)}</div>
       <div><h3>${esc(m.title)}</h3><div class="jp">${esc(m.jp)}</div></div></div>
     <p>${esc(m.desc)}</p>
-    <div class="mod-foot">${bar(dn / tot * 100, complete ? "green" : "")}<span>${dn}/${tot}</span>${m.optional ? `<span class="tag">Optional</span>` : ""}</div>
+    <div class="mod-foot">${bar(dn / tot * 100, complete ? "green" : "")}<span>${dn}/${tot}</span>${m.optional ? `<span class="tag">Opcional</span>` : ""}</div>
   </a>`;
 }
 function vPath() {
-  return `<div class="section-head"><div><div class="eyebrow">The path · 学びの道</div><h1 style="font-size:2rem">Learning path</h1></div></div>
-  <p class="muted" style="max-width:68ch;margin-top:0">Follow the stages in order if you're a beginner. Each module you finish earns a seal (御朱印) for your stamp book.</p>
+  return `<div class="section-head"><div><div class="eyebrow">La ruta · 学びの道</div><h1 style="font-size:2rem">Ruta de aprendizaje</h1></div></div>
+  <p class="muted" style="max-width:68ch;margin-top:0">Si eres principiante, sigue las etapas en orden. Cada módulo que termines te da un sello (御朱印) para tu libro de sellos.</p>
   ${LIB.stages.map(s => {
     const p = stageProgress(s.id);
     return `<section class="stage ${p >= 100 ? "complete" : ""}" id="stage-${s.id}">
@@ -606,7 +606,7 @@ function itemRow(m, it, cur) {
   const dn = !!S.done[it.id], locked = it.locked && !isUnlocked(m);
   const href = it.type === "practice" ? it.route : `#/i/${m.id}/${it.id}`;
   return `<div class="it ${dn ? "done" : ""} ${locked ? "locked" : ""} ${cur ? "current" : ""}" data-id="${it.id}">
-    <button class="check" data-toggle="${it.id}" aria-label="${dn ? "Mark as not done" : "Mark as done"}" ${locked ? "disabled" : ""}>済</button>
+    <button class="check" data-toggle="${it.id}" aria-label="${dn ? "Desmarcar" : "Marcar como hecho"}" ${locked ? "disabled" : ""}>済</button>
     <a class="grow" href="${href}" style="text-decoration:none"><span class="t">${esc(it.title)}</span>${it.note ? `<span class="n">${esc(it.note)}</span>` : ""}</a>
     <span class="kind">${KIND[it.type] || ""}</span><span class="xp">+${it.xp}</span>
   </div>`;
@@ -615,17 +615,17 @@ function vModule(mid) {
   const m = MOD[mid]; if (!m) return vNotFound();
   const dn = modDone(m), tot = m.items.length, st = STAGE[m.stage];
   const nx = m.items.find(it => !S.done[it.id] && !(it.locked && !isUnlocked(m)));
-  return `<div class="crumbs"><a href="#/path">Path</a> › <a href="#/path">${st.title} ${st.jp}</a></div>
+  return `<div class="crumbs"><a href="#/path">Ruta</a> › <a href="#/path">${st.title} ${st.jp}</a></div>
   <div class="mod-hero">
     <div class="mod-icon">${esc(m.icon)}</div>
     <div class="grow"><div class="eyebrow">${esc(m.jp)}</div><h1>${esc(m.title)}</h1><p class="muted" style="margin:4px 0 0">${esc(m.desc)}</p></div>
     ${ring(dn / tot * 100, `${dn}/${tot}`, dn === tot ? "var(--matcha)" : "")}
   </div>
   <div class="btn-row" style="margin-top:16px">
-    ${nx ? `<a class="btn btn-primary" href="${nx.type === "practice" ? nx.route : `#/i/${m.id}/${nx.id}`}">▶ ${dn ? "Continue" : "Start"}: ${esc(nx.title)}</a>` : `<span class="btn btn-done">✓ Module complete</span>`}
+    ${nx ? `<a class="btn btn-primary" href="${nx.type === "practice" ? nx.route : `#/i/${m.id}/${nx.id}`}">▶ ${dn ? "Continuar" : "Empezar"}: ${esc(nx.title)}</a>` : `<span class="btn btn-done">✓ Módulo completado</span>`}
   </div>
-  ${m.book ? `<a class="card book" href="#/i/${m.id}/${m.book.id}"><span class="bk">本</span><div class="grow"><b>${esc(m.book.title)}</b><div class="small muted">Read along with the audio lessons (PDF, Spanish)</div></div><span class="kind tag">${S.done[m.book.id] ? "✓ Read" : "PDF"}</span></a>` : ""}
-  ${m.exam ? `<div class="card" style="margin-top:16px;background:var(--kin-soft);border-color:transparent"><b>How to take this exam:</b> print the answer sheet, then do the written questions and the listening section without peeking. The answer key and transcript unlock once you've marked both as done.</div>` : ""}
+  ${m.book ? `<a class="card book" href="#/i/${m.id}/${m.book.id}"><span class="bk">本</span><div class="grow"><b>${esc(m.book.title)}</b><div class="small muted">Léelo junto con las lecciones de audio (PDF)</div></div><span class="kind tag">${S.done[m.book.id] ? "✓ Leído" : "PDF"}</span></a>` : ""}
+  ${m.exam ? `<div class="card" style="margin-top:16px;background:var(--kin-soft);border-color:transparent"><b>Cómo hacer este examen:</b> imprime la hoja de respuestas y luego haz las preguntas escritas y la sección de audio sin hacer trampa. Las respuestas y la transcripción se desbloquean cuando marques ambas como hechas.</div>` : ""}
   <div class="card items">${m.items.map(it => itemRow(m, it, nx === it)).join("")}</div>`;
 }
 function mountModule() {
@@ -650,33 +650,33 @@ function vItem(mid, iid) {
   if (it.type === "practice") { location.hash = it.route; return ""; }
   S.last = { mid, iid }; save();
   const { prev, next } = neighbors(m, it);
-  const head = `<div class="crumbs"><a href="#/path">Path</a> › <a href="#/m/${m.id}">${esc(m.title)}</a></div>
-    <div class="viewer-head"><div class="mod-icon">${esc(m.icon)}</div><div><div class="eyebrow">${KIND[it.type] || "Lesson"}${it.note ? " · " + esc(it.note) : ""}</div><h1>${esc(it.title)}</h1></div></div>`;
+  const head = `<div class="crumbs"><a href="#/path">Ruta</a> › <a href="#/m/${m.id}">${esc(m.title)}</a></div>
+    <div class="viewer-head"><div class="mod-icon">${esc(m.icon)}</div><div><div class="eyebrow">${KIND[it.type] || "Lección"}${it.note ? " · " + esc(it.note) : ""}</div><h1>${esc(it.title)}</h1></div></div>`;
   const doneBar = `<div class="complete-bar">
-      ${prev ? `<a class="btn" href="#/i/${m.id}/${prev.id}" aria-label="Previous">‹</a>` : ""}
-      <button class="btn ${dn ? "btn-done" : "btn-primary"}" id="markBtn">${dn ? "✓ Done · 済" : `Mark done · +${it.xp} XP`}</button>
-      ${next ? `<a class="btn ${dn ? "btn-dark" : ""}" href="#/i/${m.id}/${next.id}">Next ›</a>` : `<a class="btn" href="#/m/${m.id}">Back to module</a>`}
+      ${prev ? `<a class="btn" href="#/i/${m.id}/${prev.id}" aria-label="Anterior">‹</a>` : ""}
+      <button class="btn ${dn ? "btn-done" : "btn-primary"}" id="markBtn">${dn ? "✓ Hecho · 済" : `Marcar hecho · +${it.xp} XP`}</button>
+      ${next ? `<a class="btn ${dn ? "btn-dark" : ""}" href="#/i/${m.id}/${next.id}">Siguiente ›</a>` : `<a class="btn" href="#/m/${m.id}">Volver al módulo</a>`}
     </div>`;
 
   if (it.locked && !isUnlocked(m)) {
-    return head + `<div class="card empty"><div class="ek">封</div><h2>Sealed until you finish</h2>
-      <p style="max-width:44ch;margin:8px auto 16px">This is the ${esc(it.title.toLowerCase())}. Looking at it before you sit the exam spoils your self-assessment. Mark the exam questions and listening section as done to unlock it.</p>
-      <div class="btn-row" style="justify-content:center"><a class="btn btn-primary" href="#/m/${m.id}">Go to the exam</a><button class="btn" id="unlockBtn">I've finished — unlock</button></div></div>`;
+    return head + `<div class="card empty"><div class="ek">封</div><h2>Sellado hasta que termines</h2>
+      <p style="max-width:44ch;margin:8px auto 16px">Aquí están: ${esc(it.title.toLowerCase())}. Verlas antes de hacer el examen arruina tu autoevaluación. Marca como hechas las preguntas del examen y la sección de audio para desbloquearlas.</p>
+      <div class="btn-row" style="justify-content:center"><a class="btn btn-primary" href="#/m/${m.id}">Ir al examen</a><button class="btn" id="unlockBtn">Ya terminé — desbloquear</button></div></div>`;
   }
 
   if (it.type === "audio" || (it.type === "lesson" && it.src)) {
     return head + `<div class="card player-card">
-      ${it.image ? `<img class="lesson-img" src="${fileURL(it.image)}" alt="${esc(it.title)} lesson card" loading="lazy">` : `<div class="disc"><span>${esc(m.icon)}</span></div>`}
+      ${it.image ? `<img class="lesson-img" src="${fileURL(it.image)}" alt="${esc(it.title)} tarjeta de la lección" loading="lazy">` : `<div class="disc"><span>${esc(m.icon)}</span></div>`}
       <div class="controls">
-        ${prev ? `<a class="icon-btn" href="#/i/${m.id}/${prev.id}" aria-label="Previous lesson">⏮</a>` : ""}
-        <button class="icon-btn" data-skip="-10" aria-label="Back 10 seconds">↺</button>
-        <button class="play-btn" data-play="${it.id}" aria-label="Play or pause">▶</button>
-        <button class="icon-btn" data-skip="10" aria-label="Forward 10 seconds">↻</button>
-        ${next ? `<a class="icon-btn" href="#/i/${m.id}/${next.id}" aria-label="Next lesson">⏭</a>` : ""}
+        ${prev ? `<a class="icon-btn" href="#/i/${m.id}/${prev.id}" aria-label="Lección anterior">⏮</a>` : ""}
+        <button class="icon-btn" data-skip="-10" aria-label="Atrás 10 segundos">↺</button>
+        <button class="play-btn" data-play="${it.id}" aria-label="Reproducir o pausar">▶</button>
+        <button class="icon-btn" data-skip="10" aria-label="Adelante 10 segundos">↻</button>
+        ${next ? `<a class="icon-btn" href="#/i/${m.id}/${next.id}" aria-label="Siguiente lección">⏭</a>` : ""}
       </div>
-      <div class="seek"><span id="tCur">0:00</span><input type="range" id="seek" min="0" max="1000" value="0" aria-label="Seek"><span id="tDur">0:00</span></div>
+      <div class="seek"><span id="tCur">0:00</span><input type="range" id="seek" min="0" max="1000" value="0" aria-label="Posición"><span id="tDur">0:00</span></div>
       <div class="speeds">${[.75, 1, 1.25, 1.5].map(r => `<button data-rate="${r}" class="${S.settings.rate === r ? "on" : ""}">${r}×</button>`).join("")}</div>
-      <p class="small muted" style="margin:14px 0 0">Finishing the audio marks it done automatically. Audio keeps playing if you browse elsewhere.</p>
+      <p class="small muted" style="margin:14px 0 0">Al terminar el audio se marca como hecho automáticamente. El audio sigue sonando aunque cambies de sección.</p>
     </div>` + doneBar;
   }
   if (it.type === "lesson" || it.type === "image") {
@@ -684,15 +684,15 @@ function vItem(mid, iid) {
   }
   if (it.type === "pdf") {
     return head + `<div class="card pdf-cover"><div class="pdf-icon">PDF</div>
-      <div style="flex:1;min-width:200px"><p style="margin:0 0 12px" class="muted">${m.exam && /question/i.test(it.title) ? "Time yourself and answer on the printed answer sheet." : "Opens in your browser's PDF viewer. Material is in Spanish."}</p>
-      <div class="btn-row"><a class="btn btn-dark" href="${fileURL(it.src)}" target="_blank" rel="noopener">Open PDF ↗</a><a class="btn" href="${fileURL(it.src)}" download>Download</a></div></div></div>
+      <div style="flex:1;min-width:200px"><p style="margin:0 0 12px" class="muted">${m.exam && /pregunta/i.test(it.title) ? "Toma el tiempo y responde en la hoja de respuestas impresa." : "Se abre en el visor de PDF de tu navegador."}</p>
+      <div class="btn-row"><a class="btn btn-dark" href="${fileURL(it.src)}" target="_blank" rel="noopener">Abrir PDF ↗</a><a class="btn" href="${fileURL(it.src)}" download>Descargar</a></div></div></div>
       ${wide() ? `<iframe class="pdf-frame" src="${fileURL(it.src)}#view=FitH" title="${esc(it.title)}" loading="lazy"></iframe>` : ""}` + doneBar;
   }
   if (it.type === "doc") {
-    return head + `<article class="card reader" id="reader"><p class="muted">Loading document…</p></article>
-      <div class="btn-row" style="margin-top:12px"><a class="btn btn-sm" href="${fileURL(it.src)}" download>Download original (.docx)</a></div>` + doneBar;
+    return head + `<article class="card reader" id="reader"><p class="muted">Cargando documento…</p></article>
+      <div class="btn-row" style="margin-top:12px"><a class="btn btn-sm" href="${fileURL(it.src)}" download>Descargar original (.docx)</a></div>` + doneBar;
   }
-  return head + `<div class="card"><a class="btn" href="${fileURL(it.src)}" download>Download file</a></div>` + doneBar;
+  return head + `<div class="card"><a class="btn" href="${fileURL(it.src)}" download>Descargar archivo</a></div>` + doneBar;
 }
 function mountItem(mid, iid) {
   const ref = ITEM[iid]; if (!ref) return;
@@ -704,13 +704,13 @@ function mountItem(mid, iid) {
     setTimeout(route, 700);
   };
   const ub = $("#unlockBtn");
-  if (ub) ub.onclick = () => showModal(`<div class="big-seal square" style="font-size:2.6rem">封</div><h2>Break the seal?</h2>
-      <p>Only open the answers once you've finished the exam on your own. No peeking — your future self will thank you.</p>
-      <div class="btn-row"><button class="btn" data-close>Not yet</button><button class="btn btn-primary" id="confirmUnlock">Yes, I'm done</button></div>`,
+  if (ub) ub.onclick = () => showModal(`<div class="big-seal square" style="font-size:2.6rem">封</div><h2>¿Romper el sello?</h2>
+      <p>Abre las respuestas solo cuando hayas terminado el examen por tu cuenta. Sin trampas: tu yo del futuro te lo agradecerá.</p>
+      <div class="btn-row"><button class="btn" data-close>Todavía no</button><button class="btn btn-primary" id="confirmUnlock">Sí, ya terminé</button></div>`,
     box => { $("#confirmUnlock", box).onclick = () => { S.unlock[m.id] = 1; save(); closeModal(); route(); }; });
   if (it.type === "doc") {
-    loadDocs().then(D => { const r = $("#reader"); if (r) r.innerHTML = D[iid] || "<p>Document not found.</p>"; })
-      .catch(() => { const r = $("#reader"); if (r) r.innerHTML = `<p>Couldn't load the document. <a href="${fileURL(it.src)}" download>Download it instead</a>.</p>`; });
+    loadDocs().then(D => { const r = $("#reader"); if (r) r.innerHTML = D[iid] || "<p>Documento no encontrado.</p>"; })
+      .catch(() => { const r = $("#reader"); if (r) r.innerHTML = `<p>No se pudo cargar el documento. <a href="${fileURL(it.src)}" download>Descárgalo aquí</a>.</p>`; });
   }
   const pb = $("[data-play]", view);
   if (pb) {
@@ -729,23 +729,23 @@ function mountItem(mid, iid) {
 function vPractice() {
   const b = S.best;
   const stars = s => s == null ? "" : `<span class="stars">${"★".repeat(starCount(s))}${"☆".repeat(3 - starCount(s))}</span>`;
-  return `<div class="eyebrow">Practice · 練習</div><h1 style="font-size:2rem">Practice dōjō</h1>
-  <p class="muted" style="margin-top:4px">Short drills that earn XP and count toward your daily quests.</p>
+  return `<div class="eyebrow">Práctica · 練習</div><h1 style="font-size:2rem">Dōjō de práctica</h1>
+  <p class="muted" style="margin-top:4px">Ejercicios cortos que dan XP y cuentan para tus misiones diarias.</p>
   <div class="grid grid-2 section">
-    <a class="card practice-card" href="#/practice/kana/hiragana"><span class="pk">あ</span><h3>Hiragana challenge</h3>
-      <p>20 quick questions. Score 80%+ to clear the path task. Best: ${b.hiragana != null ? b.hiragana + "%" : "—"} ${stars(b.hiragana)}</p>
-      ${bar(masteredCount(kanaSet("hiragana", "all")) / kanaSet("hiragana", "all").length * 100, "green")}<span class="small muted">${masteredCount(kanaSet("hiragana", "all"))} kana mastered</span></a>
-    <a class="card practice-card" href="#/practice/kana/katakana"><span class="pk">ア</span><h3>Katakana challenge</h3>
-      <p>The script for foreign words. Best: ${b.katakana != null ? b.katakana + "%" : "—"} ${stars(b.katakana)}</p>
-      ${bar(masteredCount(kanaSet("katakana", "all")) / kanaSet("katakana", "all").length * 100, "green")}<span class="small muted">${masteredCount(kanaSet("katakana", "all"))} kana mastered</span></a>
-    <a class="card practice-card" href="#/practice/cards"><span class="pk">札</span><h3>Word flashcards</h3>
-      <p>Spanish ⇄ Japanese vocabulary from the pack's dictionary. Words you know come back less often.</p>
-      <span class="small muted">${Object.values(S.cards).filter(x => x >= 2).length} words learned · ${S.totals.cards} cards reviewed</span></a>
-    <a class="card practice-card" href="#/practice/phrases"><span class="pk">句</span><h3>Phrase quiz</h3>
-      <p>Read a real Japanese sentence and pick its meaning. 20,000 sentences to discover.</p>
-      <span class="small muted">Best: ${b.phrases != null ? b.phrases + "%" : "—"} ${stars(b.phrases)}</span></a>
-    <a class="card practice-card" href="#/practice/chart"><span class="pk">表</span><h3>Kana charts</h3>
-      <p>Full hiragana and katakana tables. Tap any character to hear it.</p></a>
+    <a class="card practice-card" href="#/practice/kana/hiragana"><span class="pk">あ</span><h3>Reto de hiragana</h3>
+      <p>20 preguntas rápidas. Saca 80% o más para completar la tarea de la ruta. Mejor: ${b.hiragana != null ? b.hiragana + "%" : "—"} ${stars(b.hiragana)}</p>
+      ${bar(masteredCount(kanaSet("hiragana", "all")) / kanaSet("hiragana", "all").length * 100, "green")}<span class="small muted">${masteredCount(kanaSet("hiragana", "all"))} kana dominados</span></a>
+    <a class="card practice-card" href="#/practice/kana/katakana"><span class="pk">ア</span><h3>Reto de katakana</h3>
+      <p>La escritura de las palabras extranjeras. Mejor: ${b.katakana != null ? b.katakana + "%" : "—"} ${stars(b.katakana)}</p>
+      ${bar(masteredCount(kanaSet("katakana", "all")) / kanaSet("katakana", "all").length * 100, "green")}<span class="small muted">${masteredCount(kanaSet("katakana", "all"))} kana dominados</span></a>
+    <a class="card practice-card" href="#/practice/cards"><span class="pk">札</span><h3>Tarjetas de palabras</h3>
+      <p>Vocabulario español ⇄ japonés del diccionario del paquete. Las palabras que ya sabes salen menos.</p>
+      <span class="small muted">${Object.values(S.cards).filter(x => x >= 2).length} palabras aprendidas · ${S.totals.cards} tarjetas repasadas</span></a>
+    <a class="card practice-card" href="#/practice/phrases"><span class="pk">句</span><h3>Quiz de frases</h3>
+      <p>Lee una frase real en japonés y elige su significado. 20,000 frases por descubrir.</p>
+      <span class="small muted">Mejor: ${b.phrases != null ? b.phrases + "%" : "—"} ${stars(b.phrases)}</span></a>
+    <a class="card practice-card" href="#/practice/chart"><span class="pk">表</span><h3>Tablas de kana</h3>
+      <p>Tablas completas de hiragana y katakana. Toca un carácter para escucharlo.</p></a>
   </div>`;
 }
 const starCount = s => s >= 95 ? 3 : s >= 80 ? 2 : s >= 60 ? 1 : 0;
@@ -756,10 +756,10 @@ function resultScreen({ title, score, correct, total, xp, again, extra = "" }) {
     <div class="eyebrow">${esc(title)}</div>
     <div class="stars">${[0, 1, 2].map(i => `<i class="${i < sc ? "" : "off"}" style="animation-delay:${.2 + i * .25}s">★</i>`).join("")}</div>
     <div class="score">${score}%</div>
-    <p class="muted">${correct} of ${total} correct · <b style="color:var(--kin)">+${xp} XP</b></p>
-    <p style="font-family:var(--serif);font-size:1.2rem">${score === 100 ? "完璧！ Perfect!" : score >= 80 ? "すごい！ Great job!" : score >= 60 ? "いいね！ Nice work!" : "がんばって！ Keep at it!"}</p>
+    <p class="muted">${correct} de ${total} correctas · <b style="color:var(--kin)">+${xp} XP</b></p>
+    <p style="font-family:var(--serif);font-size:1.2rem">${score === 100 ? "完璧！ ¡Perfecto!" : score >= 80 ? "すごい！ ¡Excelente!" : score >= 60 ? "いいね！ ¡Bien hecho!" : "がんばって！ ¡Sigue intentándolo!"}</p>
     ${extra}
-    <div class="btn-row" style="justify-content:center;margin-top:12px"><button class="btn btn-primary" id="again">${again}</button><a class="btn" href="#/practice">Back to practice</a></div>
+    <div class="btn-row" style="justify-content:center;margin-top:12px"><button class="btn btn-primary" id="again">${again}</button><a class="btn" href="#/practice">Volver a práctica</a></div>
   </div>`;
 }
 function celebrate(score) {
@@ -770,7 +770,7 @@ function celebrate(score) {
 // ---------------- kana quiz
 function vKana(script) {
   if (!["hiragana", "katakana"].includes(script)) return vNotFound();
-  return `<div class="crumbs"><a href="#/practice">Practice</a> › ${script === "hiragana" ? "Hiragana" : "Katakana"}</div><div id="quiz"></div>`;
+  return `<div class="crumbs"><a href="#/practice">Práctica</a> › ${script === "hiragana" ? "Hiragana" : "Katakana"}</div><div id="quiz"></div>`;
 }
 function mountKana(script) {
   const host = $("#quiz");
@@ -778,13 +778,13 @@ function mountKana(script) {
     const o = S.settings;
     host.innerHTML = `<div class="quiz"><div class="card" style="padding:26px 18px">
       <span class="pk" style="font-family:var(--hand);font-size:4rem;color:var(--shu)">${script === "hiragana" ? "ひらがな" : "カタカナ"}</span>
-      <h2 style="margin:8px 0 18px">${script === "hiragana" ? "Hiragana" : "Katakana"} challenge</h2>
+      <h2 style="margin:8px 0 18px">Reto de ${script === "hiragana" ? "hiragana" : "katakana"}</h2>
       <div style="display:grid;gap:14px;justify-items:center">
-        <div><div class="eyebrow" style="margin-bottom:6px">Characters</div><div class="seg" data-opt="kanaRows">
-          ${[["basic", "Basic 46"], ["dakuten", "+ Dakuten"], ["all", "+ Combos"]].map(([v, l]) => `<button data-v="${v}" class="${o.kanaRows === v ? "on" : ""}">${l}</button>`).join("")}</div></div>
-        <div><div class="eyebrow" style="margin-bottom:6px">Mode</div><div class="seg" data-opt="kanaMode">
+        <div><div class="eyebrow" style="margin-bottom:6px">Caracteres</div><div class="seg" data-opt="kanaRows">
+          ${[["basic", "Básicos 46"], ["dakuten", "+ Dakuten"], ["all", "+ Combinaciones"]].map(([v, l]) => `<button data-v="${v}" class="${o.kanaRows === v ? "on" : ""}">${l}</button>`).join("")}</div></div>
+        <div><div class="eyebrow" style="margin-bottom:6px">Modo</div><div class="seg" data-opt="kanaMode">
           ${[["k2r", "Kana → Rōmaji"], ["r2k", "Rōmaji → Kana"]].map(([v, l]) => `<button data-v="${v}" class="${o.kanaMode === v ? "on" : ""}">${l}</button>`).join("")}</div></div>
-        <button class="btn btn-primary" id="start" style="min-width:200px;margin-top:6px">Start · 始め</button>
+        <button class="btn btn-primary" id="start" style="min-width:200px;margin-top:6px">Empezar · 始め</button>
       </div></div></div>`;
     $$(".seg", host).forEach(seg => seg.onclick = e => {
       const b = e.target.closest("button"); if (!b) return;
@@ -817,7 +817,7 @@ function mountKana(script) {
           correct++; combo++; S.kana[k] = (S.kana[k] || 0) + 1; S.totals.kana++;
           const gain = combo >= 5 ? 2 : 1; xp += gain;
           b.classList.add("right"); SFX.right();
-          if (combo % 5 === 0) { const c = centerOf(b); burst(c.x, c.y, 18); toast(`${combo} in a row!`, "連"); }
+          if (combo % 5 === 0) { const c = centerOf(b); burst(c.x, c.y, 18); toast(`¡${combo} seguidas!`, "連"); }
         } else {
           combo = 0; S.kana[k] = 0; b.classList.add("wrong"); SFX.wrong();
           $$(".choice", host).find(x => x.dataset.r === r)?.classList.add("right");
@@ -830,8 +830,8 @@ function mountKana(script) {
     const finish = () => {
       const score = Math.round(correct / 20 * 100);
       S.best[script] = Math.max(S.best[script] || 0, score); save();
-      host.innerHTML = `<div class="quiz">${resultScreen({ title: `${script} challenge`, score, correct, total: 20, xp, again: "Play again",
-        extra: score >= 80 && !S.done[script === "hiragana" ? "kana-quiz-h" : "kana-quiz-k"] ? `<p class="tag" style="font-size:.85rem">Path task cleared!</p>` : "" })}</div>`;
+      host.innerHTML = `<div class="quiz">${resultScreen({ title: `Reto de ${script}`, score, correct, total: 20, xp, again: "Jugar otra vez",
+        extra: score >= 80 && !S.done[script === "hiragana" ? "kana-quiz-h" : "kana-quiz-k"] ? `<p class="tag" style="font-size:.85rem">¡Tarea de la ruta completada!</p>` : "" })}</div>`;
       $("#again", host).onclick = run;
       celebrate(score);
       addXP(xp, centerOf($(".score", host)));
@@ -862,14 +862,14 @@ function vChart() {
     return `<div class="kana-chart" style="grid-template-columns:repeat(${c},1fr)">${cells.map(x => x ? `<button class="kana-cell ${(S.kana[x[0]] || 0) >= 3 ? "mastered" : ""}" data-speak="${esc(x[0])}" style="border:1px solid var(--line)"><b>${esc(x[0])}</b><span>${esc(x[1])}</span></button>` : `<span class="kana-cell empty"></span>`).join("")}</div>`;
   };
   const s = S.settings.chart || "hiragana";
-  return `<div class="crumbs"><a href="#/practice">Practice</a> › Kana charts</div>
-  <div class="section-head"><h1 style="font-size:1.8rem">Kana charts</h1>
+  return `<div class="crumbs"><a href="#/practice">Práctica</a> › Tablas de kana</div>
+  <div class="section-head"><h1 style="font-size:1.8rem">Tablas de kana</h1>
   <div class="seg" id="chartSeg">${["hiragana", "katakana"].map(v => `<button data-v="${v}" class="${s === v ? "on" : ""}">${v === "hiragana" ? "ひらがな" : "カタカナ"}</button>`).join("")}</div></div>
-  <p class="small muted">Green = mastered (answered right 3 times in a row). Tap to hear.</p>
+  <p class="small muted">Verde = dominado (3 aciertos seguidos). Toca para escuchar.</p>
   <div class="grid grid-2">
-    <div class="card"><h3 style="margin-bottom:10px">Basic · 清音</h3>${grid(s, "basic")}</div>
+    <div class="card"><h3 style="margin-bottom:10px">Básicos · 清音</h3>${grid(s, "basic")}</div>
     <div class="card"><h3 style="margin-bottom:10px">Dakuten · 濁音</h3>${grid(s, "dakuten")}
-      <h3 style="margin:18px 0 10px">Combinations · 拗音</h3>${grid(s, "combos")}</div>
+      <h3 style="margin:18px 0 10px">Combinaciones · 拗音</h3>${grid(s, "combos")}</div>
   </div>`;
 }
 function mountChart() {
@@ -879,7 +879,7 @@ function mountChart() {
 
 // ---------------- flashcards
 function vCards() {
-  return `<div class="crumbs"><a href="#/practice">Practice</a> › Word flashcards</div><div id="quiz"><div class="empty"><div class="ek">札</div>Loading words…</div></div>`;
+  return `<div class="crumbs"><a href="#/practice">Práctica</a> › Tarjetas de palabras</div><div id="quiz"><div class="empty"><div class="ek">札</div>Cargando palabras…</div></div>`;
 }
 function mountCards() {
   const host = $("#quiz");
@@ -889,10 +889,10 @@ function mountCards() {
       const dir = S.settings.cardDir;
       host.innerHTML = `<div class="quiz"><div class="card" style="padding:26px 18px">
         <span class="pk" style="font-family:var(--serif);font-size:3.4rem;color:var(--shu);font-weight:800">言葉</span>
-        <h2 style="margin:8px 0 6px">Word flashcards</h2>
-        <p class="muted">20 cards. Flip, then say whether you knew it.</p>
-        <div class="seg" id="dirSeg" style="margin:10px 0 18px">${[["es", "Spanish → Japanese"], ["jp", "Japanese → Spanish"]].map(([v, l]) => `<button data-v="${v}" class="${dir === v ? "on" : ""}">${l}</button>`).join("")}</div><br>
-        <button class="btn btn-primary" id="start" style="min-width:200px">Start · 始め</button></div></div>`;
+        <h2 style="margin:8px 0 6px">Tarjetas de palabras</h2>
+        <p class="muted">20 tarjetas. Voltéala y di si la sabías.</p>
+        <div class="seg" id="dirSeg" style="margin:10px 0 18px">${[["es", "Español → Japonés"], ["jp", "Japonés → Español"]].map(([v, l]) => `<button data-v="${v}" class="${dir === v ? "on" : ""}">${l}</button>`).join("")}</div><br>
+        <button class="btn btn-primary" id="start" style="min-width:200px">Empezar · 始め</button></div></div>`;
       $("#dirSeg").onclick = e => { const b = e.target.closest("button"); if (!b) return; S.settings.cardDir = b.dataset.v; save(); $$("#dirSeg button").forEach(x => x.classList.toggle("on", x === b)); };
       $("#start").onclick = run;
     };
@@ -909,11 +909,11 @@ function mountCards() {
         host.innerHTML = `<div class="quiz">
           <div class="quiz-top"><span class="small muted">${seen + 1}/${TOTAL}</span>${bar(seen / TOTAL * 100)}<span class="combo">${S.cards[idx] ? "復習" : "新"}</span></div>
           <div class="flash" id="flash"><div class="flash-inner">
-            <div class="card flash-face">${front}<span class="hint">Tap to flip</span></div>
+            <div class="card flash-face">${front}<span class="hint">Toca para voltear</span></div>
             <div class="card flash-face flash-back">${back}</div></div></div>
           <div class="btn-row" id="answer" style="justify-content:center;visibility:hidden">
-            <button class="btn" id="again" style="flex:1">Again · もう一度</button>
-            <button class="btn btn-primary" id="got" style="flex:1">Got it · 分かった</button></div>
+            <button class="btn" id="again" style="flex:1">Otra vez · もう一度</button>
+            <button class="btn btn-primary" id="got" style="flex:1">La sé · 分かった</button></div>
           <div style="margin-top:10px">${speakBtn(w[2])}</div></div>`;
         const fl = $("#flash");
         fl.onclick = () => { fl.classList.toggle("flipped"); $("#answer").style.visibility = "visible"; if (fl.classList.contains("flipped")) speak(w[2]); };
@@ -923,7 +923,7 @@ function mountCards() {
       const next = ok => { seen++; S.totals.cards++; save(); bump("cards"); if (ok) SFX.right(); show(); };
       const finish = () => {
         const xp = known + 5, score = Math.round(known / Math.max(seen, 1) * 100);
-        host.innerHTML = `<div class="quiz">${resultScreen({ title: "Flashcards", score, correct: known, total: seen, xp, again: "Another deck" })}</div>`;
+        host.innerHTML = `<div class="quiz">${resultScreen({ title: "Tarjetas", score, correct: known, total: seen, xp, again: "Otro mazo" })}</div>`;
         $("#again").onclick = run;
         celebrate(score); addXP(xp, centerOf($(".score", host)));
         complete("flash-words", null, { silent: true });
@@ -931,12 +931,12 @@ function mountCards() {
       show();
     };
     setup();
-  }).catch(() => { host.innerHTML = `<div class="empty">Couldn't load the word list.</div>`; });
+  }).catch(() => { host.innerHTML = `<div class="empty">No se pudo cargar la lista de palabras.</div>`; });
 }
 
 // ---------------- phrase quiz
 function vPhrases() {
-  return `<div class="crumbs"><a href="#/practice">Practice</a> › Phrase quiz</div><div id="quiz"><div class="empty"><div class="ek">句</div>Loading phrases…</div></div>`;
+  return `<div class="crumbs"><a href="#/practice">Práctica</a> › Quiz de frases</div><div id="quiz"><div class="empty"><div class="ek">句</div>Cargando frases…</div></div>`;
 }
 function mountPhrases() {
   const host = $("#quiz");
@@ -966,24 +966,24 @@ function mountPhrases() {
       const finish = () => {
         const score = Math.round(correct / 10 * 100);
         S.best.phrases = Math.max(S.best.phrases || 0, score); save();
-        host.innerHTML = `<div class="quiz">${resultScreen({ title: "Phrase quiz", score, correct, total: 10, xp, again: "New phrases" })}</div>`;
+        host.innerHTML = `<div class="quiz">${resultScreen({ title: "Quiz de frases", score, correct, total: 10, xp, again: "Nuevas frases" })}</div>`;
         $("#again").onclick = run;
         celebrate(score); addXP(xp, centerOf($(".score", host)));
       };
       ask();
     };
     run();
-  }).catch(() => { host.innerHTML = `<div class="empty">Couldn't load phrases.</div>`; });
+  }).catch(() => { host.innerHTML = `<div class="empty">No se pudieron cargar las frases.</div>`; });
 }
 
 // ---------------- dictionary
 let dictTab = "words", dictQ = "";
 function vDict() {
-  return `<div class="eyebrow">Dictionary · 辞書</div><h1 style="font-size:2rem">Dictionary</h1>
-  <p class="muted" style="margin-top:4px">Search in Spanish, rōmaji or Japanese. Built from the dictionaries in the pack.</p>
-  <div class="search" style="margin-top:14px"><input id="q" type="search" placeholder="e.g. gato, taberu, 猫…" value="${esc(dictQ)}" autocomplete="off" enterkeyhint="search"></div>
-  <div class="seg" id="dictSeg" style="margin-top:12px">${[["words", "Words"], ["phrases", "Phrases"]].map(([v, l]) => `<button data-v="${v}" class="${dictTab === v ? "on" : ""}">${l}</button>`).join("")}</div>
-  <div class="card" id="results" style="margin-top:14px"><div class="empty"><div class="ek">辞</div>Loading…</div></div>`;
+  return `<div class="eyebrow">Diccionario · 辞書</div><h1 style="font-size:2rem">Diccionario</h1>
+  <p class="muted" style="margin-top:4px">Busca en español, rōmaji o japonés. Hecho con los diccionarios del paquete.</p>
+  <div class="search" style="margin-top:14px"><input id="q" type="search" placeholder="ej. gato, taberu, 猫…" value="${esc(dictQ)}" autocomplete="off" enterkeyhint="search"></div>
+  <div class="seg" id="dictSeg" style="margin-top:12px">${[["words", "Palabras"], ["phrases", "Frases"]].map(([v, l]) => `<button data-v="${v}" class="${dictTab === v ? "on" : ""}">${l}</button>`).join("")}</div>
+  <div class="card" id="results" style="margin-top:14px"><div class="empty"><div class="ek">辞</div>Cargando…</div></div>`;
 }
 function mountDict() {
   const input = $("#q"), out = $("#results");
@@ -998,10 +998,10 @@ function mountDict() {
     const raw = input.value.trim(); dictQ = raw;
     const q = norm(raw);
     const data = dictTab === "words" ? W : P;
-    if (!data) { out.innerHTML = `<div class="empty">Loading…</div>`; return; }
+    if (!data) { out.innerHTML = `<div class="empty">Cargando…</div>`; return; }
     if (!q) {
       const sample = shuffle(data.filter(x => x[2])).slice(0, 8);
-      out.innerHTML = `<div class="eyebrow" style="margin-bottom:6px">Random picks</div>` + sample.map(x => entry(x, "")).join("");
+      out.innerHTML = `<div class="eyebrow" style="margin-bottom:6px">Al azar</div>` + sample.map(x => entry(x, "")).join("");
       return;
     }
     const res = [];
@@ -1014,8 +1014,8 @@ function mountDict() {
       if (res.length + starts.length > 60) break;
     }
     const all = [...res, ...starts, ...contains].slice(0, 60);
-    out.innerHTML = all.length ? `<div class="small muted" style="margin-bottom:4px">${all.length >= 60 ? "Top 60" : all.length} results</div>` + all.map(x => entry(x, q)).join("")
-      : `<div class="empty"><div class="ek">無</div>No results for “${esc(raw)}”${dictTab === "words" ? " — try the Phrases tab." : "."}</div>`;
+    out.innerHTML = all.length ? `<div class="small muted" style="margin-bottom:4px">${all.length >= 60 ? "Primeros 60" : all.length} resultados</div>` + all.map(x => entry(x, q)).join("")
+      : `<div class="empty"><div class="ek">無</div>Sin resultados para “${esc(raw)}”${dictTab === "words" ? " — prueba en la pestaña Frases." : "."}</div>`;
     clearTimeout(lookTimer);
     if (all.length && q.length >= 2) lookTimer = setTimeout(() => {
       if (q === lastCounted) return; lastCounted = q;
@@ -1031,7 +1031,7 @@ function mountDict() {
   $("#dictSeg").onclick = e => {
     const b = e.target.closest("button"); if (!b) return;
     dictTab = b.dataset.v; $$("#dictSeg button").forEach(x => x.classList.toggle("on", x === b));
-    if (dictTab === "phrases" && !P) { out.innerHTML = `<div class="empty">Loading 20,000 phrases…</div>`; loadPhrases().then(d => { P = d; render(); }); }
+    if (dictTab === "phrases" && !P) { out.innerHTML = `<div class="empty">Cargando 20,000 frases…</div>`; loadPhrases().then(d => { P = d; render(); }); }
     else render();
   };
   loadWords().then(d => { W = d; if (dictTab === "words") render(); });
@@ -1053,39 +1053,39 @@ function vMe() {
   }
   const rot = id => { let h = 0; for (const c of id) h = (h * 17 + c.charCodeAt(0)) % 23; return h - 11; };
   const got = Object.keys(S.ach).length;
-  return `<div class="eyebrow">Profile · 私の道場</div><h1 style="font-size:2rem">My dōjō</h1>
+  return `<div class="eyebrow">Perfil · 私の道場</div><h1 style="font-size:2rem">Mi dōjō</h1>
   <div class="hero section" style="margin-top:14px">
     <div class="hero-rank" style="margin-top:0">
       <div class="rank-badge">${r.k}</div>
-      <div class="rank-info"><b>Level ${li.level} · ${r.jp}</b> <span class="small">${r.name} — ${r.en}</span>
-      ${bar(li.into / li.need * 100, "gold")}<div class="small">${li.into} / ${li.need} XP · ${S.xp} XP total</div></div>
+      <div class="rank-info"><b>Nivel ${li.level} · ${r.jp}</b> <span class="small">${r.name} — ${r.en}</span>
+      ${bar(li.into / li.need * 100, "gold")}<div class="small">${li.into} / ${li.need} XP · ${S.xp} XP en total</div></div>
     </div>
-    <div class="small" style="margin-top:14px;opacity:.8">Ranks: ${RANKS.map(x => `<span style="${x === r ? "color:var(--kin);font-weight:700" : ""}">${x.jp}</span>`).join(" → ")}</div>
+    <div class="small" style="margin-top:14px;opacity:.8">Rangos: ${RANKS.map(x => `<span style="${x === r ? "color:var(--kin);font-weight:700" : ""}">${x.jp}</span>`).join(" → ")}</div>
   </div>
   <div class="stat-row">
-    <div class="card stat"><b>${streak()}</b><span>day streak<br><small>best ${Math.max(S.bestStreak, streak())}</small></span></div>
-    <div class="card stat"><b>${daysStudied}</b><span>days studied</span></div>
-    <div class="card stat"><b>${doneCount()}</b><span>tasks done</span></div>
+    <div class="card stat"><b>${streak()}</b><span>días de racha<br><small>mejor ${Math.max(S.bestStreak, streak())}</small></span></div>
+    <div class="card stat"><b>${daysStudied}</b><span>días de estudio</span></div>
+    <div class="card stat"><b>${doneCount()}</b><span>tareas hechas</span></div>
   </div>
-  <div class="card section"><div class="section-head"><h2>Study calendar<span class="jp">稽古の記録</span></h2></div><div class="heat">${cells.join("")}</div></div>
+  <div class="card section"><div class="section-head"><h2>Calendario de estudio<span class="jp">稽古の記録</span></h2></div><div class="heat">${cells.join("")}</div></div>
 
-  <div class="section"><div class="section-head"><h2>Stamp book<span class="jp">御朱印帳</span></h2><span class="small muted">${MODS.filter(modComplete).length}/${MODS.length} seals</span></div>
+  <div class="section"><div class="section-head"><h2>Libro de sellos<span class="jp">御朱印帳</span></h2><span class="small muted">${MODS.filter(modComplete).length}/${MODS.length} sellos</span></div>
     <div class="card"><div class="goshuin">${MODS.map(m => `<a class="gs ${modComplete(m) ? "got" : ""}" href="#/m/${m.id}" style="text-decoration:none;--rot:${rot(m.id)}deg"><div class="gs-seal">${esc(m.icon)}</div>${esc(m.title)}</a>`).join("")}</div></div></div>
 
-  <div class="section"><div class="section-head"><h2>Omamori<span class="jp">お守り</span></h2><span class="small muted">${got}/${ACH.length} earned</span></div>
+  <div class="section"><div class="section-head"><h2>Omamori<span class="jp">お守り</span></h2><span class="small muted">${got}/${ACH.length} conseguidos</span></div>
     <div class="omamori">${ACH.map(a => `<div class="om ${S.ach[a.id] ? "got" : ""}"><div class="om-k">${a.k}</div><div><b>${esc(a.t)}</b><span>${esc(a.d)}</span></div></div>`).join("")}</div></div>
 
-  <div class="section"><div class="section-head"><h2>Settings<span class="jp">設定</span></h2></div>
+  <div class="section"><div class="section-head"><h2>Ajustes<span class="jp">設定</span></h2></div>
     <div class="card settings">
-      <div class="row"><div><b>Daily goal</b><div class="small muted">XP per day to keep your goal ring full</div></div>
+      <div class="row"><div><b>Meta diaria</b><div class="small muted">XP por día para llenar tu anillo de meta</div></div>
         <div class="seg" data-set="goal">${[20, 30, 50, 100].map(v => `<button data-v="${v}" class="${S.settings.goal === v ? "on" : ""}">${v}</button>`).join("")}</div></div>
-      <div class="row"><div><b>Theme</b></div>
-        <div class="seg" data-set="theme">${[["auto", "Auto"], ["light", "昼 Light"], ["dark", "夜 Dark"]].map(([v, l]) => `<button data-v="${v}" class="${S.settings.theme === v ? "on" : ""}">${l}</button>`).join("")}</div></div>
-      <div class="row"><div><b>Sound effects</b></div>
-        <div class="seg" data-set="sound">${[["1", "On"], ["0", "Off"]].map(([v, l]) => `<button data-v="${v}" class="${(S.settings.sound ? "1" : "0") === v ? "on" : ""}">${l}</button>`).join("")}</div></div>
-      <div class="row"><div><b>Backup</b><div class="small muted">Move your progress to another device</div></div>
-        <div class="btn-row"><button class="btn btn-sm" id="exportBtn">Export</button><label class="btn btn-sm">Import<input type="file" id="importFile" accept="application/json" hidden></label></div></div>
-      <div class="row"><div><b>Reset progress</b><div class="small muted">Start over from zero</div></div><button class="btn btn-sm" id="resetBtn" style="color:var(--shu)">Reset</button></div>
+      <div class="row"><div><b>Tema</b></div>
+        <div class="seg" data-set="theme">${[["auto", "Auto"], ["light", "昼 Claro"], ["dark", "夜 Oscuro"]].map(([v, l]) => `<button data-v="${v}" class="${S.settings.theme === v ? "on" : ""}">${l}</button>`).join("")}</div></div>
+      <div class="row"><div><b>Efectos de sonido</b></div>
+        <div class="seg" data-set="sound">${[["1", "Sí"], ["0", "No"]].map(([v, l]) => `<button data-v="${v}" class="${(S.settings.sound ? "1" : "0") === v ? "on" : ""}">${l}</button>`).join("")}</div></div>
+      <div class="row"><div><b>Copia de seguridad</b><div class="small muted">Lleva tu progreso a otro dispositivo</div></div>
+        <div class="btn-row"><button class="btn btn-sm" id="exportBtn">Exportar</button><label class="btn btn-sm">Importar<input type="file" id="importFile" accept="application/json" hidden></label></div></div>
+      <div class="row"><div><b>Reiniciar progreso</b><div class="small muted">Empezar desde cero</div></div><button class="btn btn-sm" id="resetBtn" style="color:var(--shu)">Reiniciar</button></div>
     </div></div>`;
 }
 function mountMe() {
@@ -1100,7 +1100,7 @@ function mountMe() {
   $("#exportBtn").onclick = () => {
     const a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([JSON.stringify(S, null, 1)], { type: "application/json" }));
-    a.download = `nihongo-dojo-progress-${today()}.json`; a.click();
+    a.download = `nihongo-dojo-progreso-${today()}.json`; a.click();
   };
   $("#importFile").onchange = e => {
     const f = e.target.files[0]; if (!f) return;
@@ -1108,17 +1108,17 @@ function mountMe() {
       const data = JSON.parse(t);
       if (typeof data.xp !== "number" || typeof data.done !== "object") throw new Error();
       S = Object.assign(DEFAULT(), data); S.settings = Object.assign(DEFAULT().settings, data.settings);
-      save(); applyTheme(); renderHUD(); route(); toast("Progress imported", "✓");
-    }).catch(() => toast("That file isn't a valid backup", "✕"));
+      save(); applyTheme(); renderHUD(); route(); toast("Progreso importado", "✓");
+    }).catch(() => toast("Ese archivo no es una copia válida", "✕"));
   };
-  $("#resetBtn").onclick = () => showModal(`<div class="big-seal square">無</div><h2>Reset everything?</h2>
-    <p>All XP, streaks, seals and omamori will be erased from this device. Consider exporting a backup first.</p>
-    <div class="btn-row"><button class="btn" data-close>Cancel</button><button class="btn btn-primary" id="doReset">Reset</button></div>`,
+  $("#resetBtn").onclick = () => showModal(`<div class="big-seal square">無</div><h2>¿Reiniciar todo?</h2>
+    <p>Se borrará de este dispositivo todo tu XP, rachas, sellos y omamori. Considera exportar una copia primero.</p>
+    <div class="btn-row"><button class="btn" data-close>Cancelar</button><button class="btn btn-primary" id="doReset">Reiniciar</button></div>`,
     box => { $("#doReset", box).onclick = () => { S = DEFAULT(); save(); applyTheme(); closeModal(); renderHUD(); route(); }; });
 }
 
 function vNotFound() {
-  return `<div class="empty"><div class="ek">迷</div><h2>Lost in the dōjō</h2><p>That page doesn't exist.</p><a class="btn btn-primary" href="#/">Go home</a></div>`;
+  return `<div class="empty"><div class="ek">迷</div><h2>Perdido en el dōjō</h2><p>Esa página no existe.</p><a class="btn btn-primary" href="#/">Ir al inicio</a></div>`;
 }
 
 // ------------------------------------------------------------ router
