@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Nihongo Dōjō · 日本語道場</title>
+  <meta name="description" content="Your Japanese course pack, organized into one path: kana, NHK audio courses, grammar, kanji and JLPT practice.">
+  <meta name="theme-color" content="#c8402f">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23c8402f'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23fffaf0' font-family='serif'%3E道%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@600&family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="site/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#/">
+      <span class="brand-seal">道</span>
+      <span class="brand-text"><b>Nihongo Dōjō</b><small>日本語道場</small></span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="#/" data-nav="home"><span class="nav-k">家</span><span>Home</span></a>
+      <a href="#/path" data-nav="path"><span class="nav-k">道</span><span>Path</span></a>
+      <a href="#/practice" data-nav="practice"><span class="nav-k">練</span><span>Practice</span></a>
+      <a href="#/dict" data-nav="dict"><span class="nav-k">辞</span><span>Dictionary</span></a>
+      <a href="#/me" data-nav="me"><span class="nav-k">私</span><span>Me</span></a>
+    </nav>
+    <div class="hud" id="hud"></div>
+  </header>
+
+  <main id="view" tabindex="-1"></main>
+
+  <div class="miniplayer" id="miniplayer" hidden>
+    <button class="mp-toggle" id="mpToggle" aria-label="Play or pause">▶</button>
+    <a class="mp-title" id="mpTitle" href="#/"></a>
+    <div class="mp-bar"><i id="mpProg"></i></div>
+    <button class="mp-close" id="mpClose" aria-label="Stop">✕</button>
+  </div>
+
+  <audio id="player" preload="none"></audio>
+  <canvas id="petals" aria-hidden="true"></canvas>
+  <div id="toasts" aria-live="polite"></div>
+  <div id="modal" class="modal" hidden></div>
+
+  <script src="site/data/library.js"></script>
+  <script src="site/app.js"></script>
+</body>
+</html>
