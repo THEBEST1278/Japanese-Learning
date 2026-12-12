@@ -24,6 +24,7 @@ const STAGE = Object.fromEntries(LIB.stages.map(s => [s.id, s]));
 const ITEM = {};
 MODS.forEach(m => [...m.items, ...(m.book ? [m.book] : [])].forEach(it => { ITEM[it.id] = { it, m }; }));
 const TOTAL_ITEMS = MODS.reduce((n, m) => n + m.items.length, 0);
+const APPS = LIB.apps || {};
 
 // ------------------------------------------------------------ state
 const KEY = "nihongo-dojo.v1";
@@ -299,6 +300,8 @@ const ACH = [
   { id: "owl", k: "夜", t: "Búho nocturno", d: "Estudia después de las 11 pm", ok: () => !!S.best.owl },
   { id: "bird", k: "朝", t: "Madrugador", d: "Estudia antes de las 7 am", ok: () => !!S.best.bird },
   { id: "xp1k", k: "千", t: "Mil XP", d: "Gana 1,000 XP", ok: () => S.xp >= 1000 },
+  { id: "garden", k: "芽", t: "Jardín de kana", d: "Completa todas las metas de Mebae", ok: () => !!MOD.mebae && modComplete(MOD.mebae) },
+  { id: "kanji50", k: "字", t: "Brotes de kanji", d: "Planta 50 kanji en Mebae Kanji", ok: () => !!S.done["app-kanji-3"] },
   { id: "xp5k", k: "万", t: "Cinco mil XP", d: "Gana 5,000 XP", ok: () => S.xp >= 5000 },
 ];
 function checkAch() {
@@ -454,7 +457,9 @@ audio.addEventListener("ended", () => {
     complete(id, btn && location.hash.includes(id) ? btn : $("#miniplayer").hidden ? null : $("#miniplayer"));
     toast("Lección terminada — marcada como hecha", "済");
   }
-  route();
+  const { m } = ITEM[id];
+  if (location.hash.includes(id) || location.hash === `#/m/${m.id}`) route();
+  else syncPlayerUI();
 });
 $("#mpToggle").onclick = () => audio.paused ? audio.play() : audio.pause();
 $("#mpClose").onclick = () => { audio.pause(); audio.removeAttribute("src"); audio.load(); nowPlaying = null; syncPlayerUI(); };
@@ -463,8 +468,10 @@ $("#mpClose").onclick = () => { audio.pause(); audio.removeAttribute("src"); aud
 const view = $("#view");
 const ring = (p, label, c) => `<div class="ring" style="--p:${Math.round(p)};${c ? `--c:${c}` : ""}"><span>${label}</span></div>`;
 const bar = (p, cls = "") => `<div class="bar ${cls}"><i style="width:${Math.max(0, Math.min(100, p))}%"></i></div>`;
-const KIND = { audio: "Audio", pdf: "PDF", doc: "Lectura", lesson: "Lección", image: "Imagen", practice: "Práctica", file: "Archivo" };
+const KIND = { audio: "Audio", pdf: "PDF", doc: "Lectura", lesson: "Lección", image: "Imagen", practice: "Práctica", file: "Archivo", app: "App" };
 const TIPS = [
+  "Riega tu jardín de Mebae cada día: unos minutos de repaso valen más que una hora una vez a la semana.",
+  "Cuando tus kana estén en flor en Mebae, empieza con Mebae Kanji.",
   "No te apoyes en el rōmaji: te retrasa. Usa los kana todo lo que puedas.",
   "Escucha cada curso de la NHK hasta saberte los diálogos de memoria.",
   "Los kana se olvidan rápido si no los usas. Practica un poco cada día.",
@@ -490,6 +497,18 @@ function stageProgress(sid) {
   return tot ? dn / tot * 100 : 0;
 }
 
+function appCard(id, { big = false } = {}) {
+  const a = APPS[id]; if (!a) return "";
+  const mod = MODS.find(m => m.app === id);
+  const p = mod ? modDone(mod) / mod.items.length * 100 : 0;
+  return `<a class="card app-card ${big ? "big" : ""}" href="${esc(a.url)}" target="_blank" rel="noopener">
+    <span class="app-seal">${esc(a.icon)}</span>
+    <span class="grow"><span class="eyebrow">Tu app · ${esc(a.jp)}</span><b class="app-name">${esc(a.name)}</b>
+      <span class="app-tag">${esc(a.tagline)}</span>${big ? `<span class="small muted app-desc">${esc(a.desc)}</span>` : ""}
+      ${mod ? `<span class="app-prog">${bar(p, "green")}<span class="small muted">${modDone(mod)}/${mod.items.length} metas</span></span>` : ""}</span>
+    <span class="btn btn-primary btn-sm">Abrir ↗</span></a>`;
+}
+
 function vHome() {
   const [jp, en] = greeting(), li = levelInfo(), r = rankFor(li.level), d = dayRO(), goal = S.settings.goal;
   const nx = nextItem();
@@ -498,7 +517,7 @@ function vHome() {
   return `
   <section class="hero">
     <div class="hero-greet">${jp}</div>
-    <div class="hero-sub">${en}! ${S.xp ? "Qué bueno verte de nuevo en el dōjō." : "Te damos la bienvenida a tu dōjō de japonés."}</div>
+    <div class="hero-sub">¡${en}! ${S.xp ? "Qué bueno verte de nuevo en el dōjō." : "Te damos la bienvenida a tu dōjō de japonés."}</div>
     <div class="hero-rank">
       <div class="rank-badge">${r.k}</div>
       <div class="rank-info">
@@ -555,6 +574,11 @@ function vHome() {
           <div class="small muted">${Math.round(p)}% completado</div></div></a>`;
       }).join("")}
     </div>
+  </div>
+
+  <div class="section">
+    <div class="section-head"><h2>Tus apps<span class="jp">姉妹アプリ</span></h2></div>
+    <div class="grid grid-2">${appCard("mebae")}${appCard("kanji")}</div>
   </div>
 
   <div class="card section" style="display:flex;gap:14px;align-items:flex-start;background:var(--ai-soft);border-color:transparent">
@@ -624,6 +648,7 @@ function vModule(mid) {
   <div class="btn-row" style="margin-top:16px">
     ${nx ? `<a class="btn btn-primary" href="${nx.type === "practice" ? nx.route : `#/i/${m.id}/${nx.id}`}">▶ ${dn ? "Continuar" : "Empezar"}: ${esc(nx.title)}</a>` : `<span class="btn btn-done">✓ Módulo completado</span>`}
   </div>
+  ${m.app ? `<div style="margin-top:16px">${appCard(m.app, { big: true })}</div><p class="small muted" style="margin:10px 2px 0">Tu progreso se guarda dentro de la app. Cuando alcances cada meta, márcala aquí para ganar XP y tu sello.</p>` : ""}
   ${m.book ? `<a class="card book" href="#/i/${m.id}/${m.book.id}"><span class="bk">本</span><div class="grow"><b>${esc(m.book.title)}</b><div class="small muted">Léelo junto con las lecciones de audio (PDF)</div></div><span class="kind tag">${S.done[m.book.id] ? "✓ Leído" : "PDF"}</span></a>` : ""}
   ${m.exam ? `<div class="card" style="margin-top:16px;background:var(--kin-soft);border-color:transparent"><b>Cómo hacer este examen:</b> imprime la hoja de respuestas y luego haz las preguntas escritas y la sección de audio sin hacer trampa. Las respuestas y la transcripción se desbloquean cuando marques ambas como hechas.</div>` : ""}
   <div class="card items">${m.items.map(it => itemRow(m, it, nx === it)).join("")}</div>`;
@@ -648,14 +673,14 @@ function vItem(mid, iid) {
   if (!m || !ref) return vNotFound();
   const it = ref.it, dn = !!S.done[iid];
   if (it.type === "practice") { location.hash = it.route; return ""; }
-  S.last = { mid, iid }; save();
+  if (!(it.locked && !isUnlocked(m))) { S.last = { mid, iid }; save(); }
   const { prev, next } = neighbors(m, it);
   const head = `<div class="crumbs"><a href="#/path">Ruta</a> › <a href="#/m/${m.id}">${esc(m.title)}</a></div>
     <div class="viewer-head"><div class="mod-icon">${esc(m.icon)}</div><div><div class="eyebrow">${KIND[it.type] || "Lección"}${it.note ? " · " + esc(it.note) : ""}</div><h1>${esc(it.title)}</h1></div></div>`;
   const doneBar = `<div class="complete-bar">
       ${prev ? `<a class="btn" href="#/i/${m.id}/${prev.id}" aria-label="Anterior">‹</a>` : ""}
       <button class="btn ${dn ? "btn-done" : "btn-primary"}" id="markBtn">${dn ? "✓ Hecho · 済" : `Marcar hecho · +${it.xp} XP`}</button>
-      ${next ? `<a class="btn ${dn ? "btn-dark" : ""}" href="#/i/${m.id}/${next.id}">Siguiente ›</a>` : `<a class="btn" href="#/m/${m.id}">Volver al módulo</a>`}
+      ${next ? `<a class="btn ${dn ? "btn-dark" : ""}" href="#/i/${m.id}/${next.id}" aria-label="Siguiente"><span class="hide-sm">Siguiente </span>›</a>` : `<a class="btn" href="#/m/${m.id}" aria-label="Volver al módulo"><span class="hide-sm">Volver al módulo</span><span class="show-sm">↩</span></a>`}
     </div>`;
 
   if (it.locked && !isUnlocked(m)) {
@@ -681,6 +706,12 @@ function vItem(mid, iid) {
   }
   if (it.type === "lesson" || it.type === "image") {
     return head + `<div class="card"><img class="lesson-img" src="${fileURL(it.image || it.src)}" alt="${esc(it.title)}"></div>` + doneBar;
+  }
+  if (it.type === "app") {
+    const a = APPS[it.app] || {};
+    return head + `<div style="margin-top:4px">${appCard(it.app, { big: true })}</div>
+      <div class="card" style="margin-top:14px"><b>Meta:</b> ${esc(it.title)}${it.note ? ` <span class="muted">(${esc(it.note)})</span>` : ""}
+      <p class="small muted" style="margin:8px 0 0">Ábrela en ${esc(a.name || "la app")}, trabaja hasta alcanzar esta meta y luego vuelve y márcala como hecha. ${esc(a.name || "La app")} guarda su propio progreso en tu navegador.</p></div>` + doneBar;
   }
   if (it.type === "pdf") {
     return head + `<div class="card pdf-cover"><div class="pdf-icon">PDF</div>
@@ -731,6 +762,7 @@ function vPractice() {
   const stars = s => s == null ? "" : `<span class="stars">${"★".repeat(starCount(s))}${"☆".repeat(3 - starCount(s))}</span>`;
   return `<div class="eyebrow">Práctica · 練習</div><h1 style="font-size:2rem">Dōjō de práctica</h1>
   <p class="muted" style="margin-top:4px">Ejercicios cortos que dan XP y cuentan para tus misiones diarias.</p>
+  <div class="grid grid-2 section">${appCard("mebae")}${appCard("kanji")}</div>
   <div class="grid grid-2 section">
     <a class="card practice-card" href="#/practice/kana/hiragana"><span class="pk">あ</span><h3>Reto de hiragana</h3>
       <p>20 preguntas rápidas. Saca 80% o más para completar la tarea de la ruta. Mejor: ${b.hiragana != null ? b.hiragana + "%" : "—"} ${stars(b.hiragana)}</p>

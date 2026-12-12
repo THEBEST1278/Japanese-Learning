@@ -341,11 +341,11 @@ a.card:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
 .player-card { text-align: center; padding: 28px 18px; }
 .disc {
   width: 160px; height: 160px; margin: 6px auto 18px; border-radius: 50%;
-  background: radial-gradient(circle, var(--paper) 0 18%, var(--shu) 19% 100%);
+  background: radial-gradient(circle, var(--paper) 0 27%, var(--shu) 28% 100%);
   display: grid; place-items: center; position: relative;
   box-shadow: 0 10px 30px rgba(200,64,47,.35);
 }
-.disc span { font-family: var(--serif); font-weight: 800; font-size: 2.4rem; color: var(--shu); }
+.disc span { font-family: var(--serif); font-weight: 800; font-size: 1.9rem; color: var(--shu); line-height: 1; }
 .disc.spin { animation: spin 8s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
 .controls { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 8px 0 10px; }
@@ -596,4 +596,32 @@ mark { background: var(--kin-soft); color: inherit; border-radius: 3px; padding:
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+
+/* ---------------- companion apps (Mebae, Mebae Kanji) ---------------- */
+.card.app-card { display: flex; align-items: center; gap: 14px; border-left: 5px solid var(--matcha); }
+.app-card .grow { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.app-seal {
+  width: 56px; height: 56px; flex-shrink: 0; border-radius: 50%;
+  display: grid; place-items: center; background: var(--matcha-soft); color: var(--matcha);
+  border: 3px double var(--matcha); font-family: var(--serif); font-weight: 800; font-size: 1.6rem; transform: rotate(-6deg);
+}
+.app-name { font-family: var(--serif); font-size: 1.15rem; }
+.app-tag { color: var(--ink-2); font-size: .9rem; }
+.app-desc { margin-top: 4px; }
+.app-prog { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
+.app-prog .bar { flex: 1; max-width: 220px; }
+.app-card.big { align-items: flex-start; }
+.app-card.big .app-seal { width: 72px; height: 72px; font-size: 2rem; }
+@media (max-width: 600px) {
+  .card.app-card { flex-wrap: wrap; }
+  .app-card .btn { width: 100%; }
+}
+
+.show-sm { display: none; }
+@media (max-width: 600px) {
+  .hide-sm { display: none; }
+  .show-sm { display: inline; }
+  .complete-bar .btn:not(#markBtn) { min-width: 48px; padding-left: 14px; padding-right: 14px; }
+  .complete-bar #markBtn { min-width: 0; }
 }
