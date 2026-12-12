@@ -315,21 +315,75 @@ def m_jlpt():
     return mods
 
 
+
+# ---------------------------------------------------------------- companion apps
+# The two Mebae apps live in their own repositories and are published online.
+# The site links to them; each app keeps its own progress, so these modules are
+# milestones the learner checks off here.
+APPS = {
+    "mebae": {
+        "name": "Mebae", "jp": "芽", "icon": "芽", "url": "https://mebae.netlify.app",
+        "tagline": "El jardín de kana",
+        "desc": "Cada hiragana y katakana es una planta que crece mientras lo aprendes: repaso espaciado, orden de trazos, escritura a mano y palabras. Se muestra en español si tu navegador está en español.",
+    },
+    "kanji": {
+        "name": "Mebae Kanji", "jp": "漢字の庭", "icon": "字", "url": "https://mebeakanji.netlify.app",
+        "tagline": "El jardín de kanji",
+        "desc": "1,000 kanji de la guía de estudio, con lecciones cortas, oraciones de ejemplo con furigana y repaso espaciado. La aplicación está en inglés.",
+    },
+}
+
+
+def app_item(app, n, title, xp=25, note=None):
+    it = {"id": f"app-{app}-{n}", "title": title, "type": "app", "app": app, "xp": xp}
+    if note:
+        it["note"] = note
+    return it
+
+
+def m_mebae():
+    return {"id": "mebae", "stage": "write", "icon": "芽", "title": "Mebae · el jardín de kana",
+            "jp": "かなの庭", "app": "mebae", "desc": APPS["mebae"]["desc"],
+            "items": [
+                app_item("mebae", 1, "Abre Mebae y planta tus primeras semillas", 15, "Empieza con あいうえお"),
+                app_item("mebae", 2, "Los 46 hiragana básicos plantados", 30),
+                app_item("mebae", 3, "Practica el orden de trazos (書き順)", 20, "Ejercicio «Escribir» de Mebae"),
+                app_item("mebae", 4, "Los 46 katakana básicos plantados", 30),
+                app_item("mebae", 5, "Lee tus primeras palabras en Mebae", 20),
+                app_item("mebae", 6, "Dakuten y combinaciones (きゃ, しゅ…) plantados", 30),
+                app_item("mebae", 7, "Todo tu jardín de hiragana en flor", 50, "Todas las plantas en plena floración"),
+            ]}
+
+
+def m_mebae_kanji():
+    return {"id": "mebae-kanji", "stage": "study", "icon": "字", "title": "Mebae Kanji · el jardín de kanji",
+            "jp": "漢字の庭", "app": "kanji", "desc": APPS["kanji"]["desc"],
+            "items": [
+                app_item("kanji", 1, "Abre Mebae Kanji y haz tu primera lección", 15),
+                app_item("kanji", 2, "Riega tus kanji (水やり) 7 días seguidos", 30, "Haz los repasos pendientes cada día"),
+                app_item("kanji", 3, "50 kanji plantados", 30),
+                app_item("kanji", 4, "100 kanji plantados", 40),
+                app_item("kanji", 5, "250 kanji plantados", 60, "Más o menos el nivel N4"),
+                app_item("kanji", 6, "500 kanji plantados", 80),
+                app_item("kanji", 7, "Los 1,000 kanji plantados", 150, "El jardín completo"),
+            ]}
+
+
 def build_library():
-    modules = [m_intro(), m_stories(), m_anna(), m_cuong(), m_yasashii(), m_miamor(),
-               m_grammar(), m_vocab(), kanji_book("1"), kanji_book("2"), kanji_book("3"),
+    modules = [m_intro(), m_mebae(), m_stories(), m_anna(), m_cuong(), m_yasashii(), m_miamor(),
+               m_grammar(), m_vocab(), m_mebae_kanji(), kanji_book("1"), kanji_book("2"), kanji_book("3"),
                m_kanji_more(), m_marugoto(), m_dicts(), *m_jlpt()]
     stages = [
         {"id": "write", "num": "一", "title": "Escribir", "jp": "書く", "kana": "かく",
-         "desc": "Aprende primero hiragana y katakana. No te apoyes en el romaji: te retrasa."},
+         "desc": "Aprende primero hiragana y katakana, con Mebae como tu jardín de kana. No te apoyes en el romaji: te retrasa."},
         {"id": "listen", "num": "二", "title": "Escuchar", "jp": "聞く", "kana": "きく",
          "desc": "Los cursos de la NHK, en orden: Anna o Cuong, luego el otro, Yasashii Nihongo y al final Japón, mi amor. Escúchalos hasta saberte los diálogos de memoria."},
         {"id": "study", "num": "三", "title": "Estudiar", "jp": "学ぶ", "kana": "まなぶ",
-         "desc": "Gramática, vocabulario y kanji. Primero los kanji básicos, luego los radicales y después el libro de kanji al completo."},
+         "desc": "Gramática, vocabulario y kanji. Cultiva los kanji a diario en Mebae Kanji; con los libros, primero los kanji básicos, luego los radicales y después el libro de kanji al completo."},
         {"id": "test", "num": "四", "title": "Examen", "jp": "試す", "kana": "ためす",
          "desc": "Haz exámenes de muestra reales del Noken. Las respuestas quedan selladas hasta que termines."},
     ]
-    return {"pack": PACK, "stages": stages, "modules": modules}
+    return {"pack": PACK, "apps": APPS, "stages": stages, "modules": modules}
 
 
 # ---------------------------------------------------------------- dictionaries
